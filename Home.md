@@ -14,6 +14,7 @@ Build a reproducible, containerised Briar environment that Generative Minds can 
 
 ## Where to follow the work
 
+- [MVP parent issue #2](https://github.com/agent-skills-exchange/briar-harness/issues/2) and [MVP 0.1 milestone](https://github.com/agent-skills-exchange/briar-harness/milestone/1) define the initial delivery. Start with [pilot definition #3](https://github.com/agent-skills-exchange/briar-harness/issues/3), [canonical sources #4](https://github.com/agent-skills-exchange/briar-harness/issues/4) and [stack evaluation #5](https://github.com/agent-skills-exchange/briar-harness/issues/5).
 - [Issues](https://github.com/agent-skills-exchange/briar-harness/issues) own work status, dependencies, acceptance criteria and delivery evidence.
 - [GitHub Project](https://github.com/orgs/agent-skills-exchange/projects/1) provides planning views; it is not another backlog.
 - The wiki owns the project narrative and decisions. It does not duplicate issue status.
