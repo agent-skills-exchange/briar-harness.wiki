@@ -33,6 +33,39 @@ Docker/LXC share kernel-related risks with their host. The existing design reser
 
 OpenCode's own security policy states its permission prompts are not security isolation. Rootless Docker may mitigate some runtime risks, but is not proof of end-to-end containment.
 
+## First evaluation boundary — 18 November 2026
+
+Alex selected the upstream-first experiment: released Baskule v0.5.3 in one
+disposable VM, synthetic data and one active learner. Start with 4 vCPUs and
+16 GiB RAM; measure the actual workload before sizing a customer installation.
+Do not describe supported single-machine Compose as a VM-per-learner fleet.
+Upstream's documented multi-machine deployment is Kubernetes, which is outside
+this first experiment.
+
+The VM encloses the whole stack. Its trusted computer-management daemon needs
+the VM's Docker socket; learner workers must not receive that socket or platform
+administration credentials. The upstream guard requires Docker's compatible
+DOCKER-USER path and must fail closed. Platform/plugin traffic is a separate
+egress path: computer restrictions alone do not constrain it. Compromising this
+single evaluation VM could expose its own application state, so it is not an
+accepted multi-learner or customer boundary.
+
+Keep the existing static portal and read-only chat trial unchanged. The reviewed
+legacy chat source provides scoped-turn, duplicate-request and credential-broker
+patterns, but deliberately requires an empty, read-only workspace. It does not
+demonstrate the writable project and artefact workflow required here. Preserve
+the existing private identity foundation; synthetic evaluation accounts are
+disposable fixtures, not a second canonical customer directory.
+
+A local Linux namespace test passed eleven positive canary baselines, then
+observed the intended HTTPS/DNS allows and host/private-network/other-DNS/IPv6/
+spoofing/incoming denials. This was author testing against a fake WAN, not a
+deployed-host isolation or product acceptance result. Independent review, real
+guest tests, useful live-model work, cancellation/reset and an isolated restore
+are still required. The experiment is not yet deployed.
+
+See [the experiment decision](Decisions-and-experiments#upstream-first-evaluation--18-november-2026).
+
 ## Proposed acceptance tests
 
 In a separately authorised disposable environment, test legitimate work and denial of peer-user, peer-team, peer-customer and administrative access. Include malicious instructions in synthetic documents, attempted credential/host-socket access, disallowed network destinations, stale/revoked sessions, cancellation, bounded resource exhaustion, update failure and isolated restore. Record the supplied starting privileges and what each test actually proves. Kernel/escape or disruptive tests need their own explicit scope.
