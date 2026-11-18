@@ -1,6 +1,6 @@
 # Briar: customer onboarding MVP
 
-Build a reproducible, containerised Briar environment that Generative Minds can evaluate with customers doing useful, bounded agentic work. The initial evaluation is with Alex J Lennon and Alex Keyter; customer participation follows the relevant readiness and permission checks.
+Build a reproducible, containerised Briar environment that Generative Minds can evaluate with customers doing useful, bounded agentic work. The first evaluation is with the maintainer and a GM facilitator; customer participation follows the relevant readiness and permission checks. Customer identities and operational records stay private.
 
 ## Start here
 
